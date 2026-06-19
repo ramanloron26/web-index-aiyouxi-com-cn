@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>爱游戏 · 专题档案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f7f6;
+            color: #1e2b2f;
+            line-height: 1.7;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 18px 50px;
+        }
+
+        /* === 杂志封面式横幅 === */
+        .hero {
+            border-radius: 32px;
+            background: linear-gradient(138deg, #0e4f5c 0%, #1b7a7a 65%, #2b9e8e 100%);
+            padding: 48px 28px 40px;
+            margin-bottom: 36px;
+            box-shadow: 0 12px 28px rgba(10, 60, 60, 0.18);
+            position: relative;
+            overflow: hidden;
+            color: #edfcf9;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(90, 210, 190, 0.2) 0%, transparent 80%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            border-left: 3px solid #7ed0c3;
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .hero .meta-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(2px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-top: 22px;
+            border: 1px solid rgba(210, 245, 230, 0.25);
+        }
+
+        /* === 网格卡片系统 === */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin: 32px 0 30px;
+        }
+
+        @media (min-width: 600px) {
+            .grid-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px 24px 26px;
+            box-shadow: 0 4px 12px rgba(0, 40, 40, 0.04);
+            transition: box-shadow 0.25s, transform 0.2s;
+            border: 1px solid #d7e9e6;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 24px rgba(20, 100, 90, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0b5a5a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 span {
+            display: inline-flex;
+            background: #d3f0ea;
+            color: #0b5555;
+            border-radius: 100px;
+            width: 30px;
+            height: 30px;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #2a4043;
+            font-size: 0.98rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #e3f3f0;
+            border-radius: 20px;
+            padding: 2px 14px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #11665e;
+            margin-top: 14px;
+        }
+
+        /* === 段落介绍区域 === */
+        .narrative {
+            margin: 14px 0 30px;
+        }
+
+        .narrative p {
+            background: transparent;
+            padding: 12px 4px 16px;
+            border-bottom: 1px solid #d1e4e0;
+            font-size: 1rem;
+        }
+
+        .narrative p:last-child {
+            border-bottom: none;
+        }
+
+        .narrative strong {
+            color: #0a6b62;
+            font-weight: 600;
+        }
+
+        .narrative .inset-link {
+            background: #f0faf8;
+            padding: 6px 14px 6px 18px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 8px 0 0;
+        }
+
+        /* === 特色条目（FAQ 式摘要） === */
+        .faq-mini {
+            background: #f6fcfb;
+            border-radius: 24px;
+            padding: 24px 22px;
+            margin: 40px 0 30px;
+            border-left: 4px solid #2d9c8c;
+        }
+
+        .faq-mini h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #115e56;
+            margin-bottom: 16px;
+        }
+
+        .faq-mini .item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+
+        .faq-mini .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-mini .num {
+            background: #2a9e8d;
+            color: white;
+            border-radius: 50%;
+            min-width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .faq-mini .text {
+            color: #1b4042;
+        }
+
+        .faq-mini .text a {
+            color: #0d6e63;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            font-weight: 500;
+        }
+
+        /* === 页尾访问提示 === */
+        .footer-visit {
+            margin-top: 48px;
+            padding: 24px 20px 20px;
+            border-top: 2px solid #bdd9d4;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #2b5a55;
+        }
+
+        .footer-visit .highlight-link {
+            background: transparent;
+            border: 1px solid #2b9e8e;
+            border-radius: 60px;
+            padding: 10px 28px;
+            display: inline-block;
+            margin: 12px 0 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #116157;
+        }
+
+        .footer-visit .highlight-link:hover {
+            background: #e2f5f0;
+            border-color: #1c7a6b;
+        }
+
+        .footer-visit .small-note {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin-top: 10px;
+        }
+
+        .footer-visit a {
+            color: #116157;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero {
+                padding: 34px 20px 32px;
+            }
+            .card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 横幅 hero -->
+    <div class="hero">
+        <h1>爱游戏 · 稳定入口</h1>
+        <div class="sub">一个面向探索者的内容索引层</div>
+        <div class="meta-tag">专题档案 · 2025</div>
+    </div>
+
+    <!-- 背景说明 + 第一段自然介绍 -->
+    <div class="narrative">
+        <p>
+            <strong>为什么需要稳定的入口？</strong> 在信息快速流动的今天，一个可靠的索引页是读者与内容之间的桥梁。<a href="https://web-index-aiyouxi.com.cn">爱游戏</a> 
+            正是这样的存在——它不追逐短暂的流量波动，而是将散落在网络中的游戏相关内容进行有序梳理。你可以把它理解为一个经过筛选的起点，
+            既保留了发现的乐趣，又降低了信息过载带来的疲惫。
+        </p>
+    </div>
+
+    <!-- 网格卡片：特点 + 场景 -->
+    <div class="grid-cards">
+        <div class="card">
+            <h3><span>①</span> 索引而非收藏</h3>
+            <p>爱游戏并不试图收藏所有内容，而是提供一种经过审视的路径。每个链接背后都是编辑视角的筛选，让访问者更快找到符合自己兴趣的方向。</p>
+            <div class="tag">结构清晰</div>
+        </div>
+        <div class="card">
+            <h3><span>②</span> 跨主题衔接</h3>
+            <p>从独立游戏杂谈到平台作品分析，页面以话题为节点串联不同资源。你可以把它看作一本不断更新的杂志目录，每次浏览都有新的发现。</p>
+            <div class="tag">话题连接</div>
+        </div>
+    </div>
+
+    <!-- 第二段自然介绍（承接上文） -->
+    <div class="narrative">
+        <p>
+            正因为这种索引属性，<strong>爱游戏</strong> 更适合那些已经知道自己想找什么、或者至少有一个模糊方向的人。
+            它不会用算法推送淹没你，而是把选择权交还给你。如果你对某个游戏系列抱有好奇，或者想了解特定类型的演变，
+            从这里出发往往比漫无目的地搜索更高效。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要式模块（杂志常用） -->
+    <div class="faq-mini">
+        <h4>常见使用场景</h4>
+        <div class="item">
+            <span class="num">1</span>
+            <div class="text"><strong>回顾经典</strong> —— 通过索引查找某款早期作品的资料与评论，爱游戏 的页面结构能帮你快速定位相关内容。</div>
+        </div>
+        <div class="item">
+            <span class="num">2</span>
+            <div class="text"><strong>横向对比</strong> —— 想比较同类型作品的差异？索引页通常按类别组织，带来更直观的并列视角。</div>
+        </div>
+        <div class="item">
+            <span class="num">3</span>
+            <div class="text"><strong>发现新话题</strong> —— 即使没有明确目的，浏览分类卡片也能带你进入未接触过的讨论领域。入口就在 <a href="https://web-index-aiyouxi.com.cn">爱游戏</a>。</div>
+        </div>
+    </div>
+
+    <!-- 第三段自然介绍 + 页尾提示 融合 -->
+    <div class="narrative">
+        <p>
+            当然，任何索引页都无法替代亲身体验。爱游戏的定位始终是辅助工具——它为你节省的是“从零开始筛选”的时间，
+            而不是替你做出判断。当你打开 <a href="https://web-index-aiyouxi.com.cn">爱游戏</a> 时，看到的是一张经过梳理的脉络图，
+            沿着哪条路走下去，依然由你决定。
+        </p>
+    </div>
+
+    <!-- 页尾访问提示 -->
+    <div class="footer-visit">
+        <div>想要直接使用这个索引？</div>
+        <a href="https://web-index-aiyouxi.com.cn" class="highlight-link">爱游戏</a>
+        <div class="small-note">一个轻量、稳定的索引页 · 基于编辑筛选</div>
+        <div style="margin-top: 8px; font-size:0.85rem; color:#3f6f68;">
+            建议使用桌面浏览器或平板获得更好的卡片浏览体验。
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

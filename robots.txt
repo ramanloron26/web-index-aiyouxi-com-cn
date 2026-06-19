@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ramanloron26.github.io/web-index-aiyouxi-com-cn/sitemap.xml
