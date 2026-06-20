@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>威廉希尔 · 站点介绍与使用说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f3f5;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2a3a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* hero 部分 */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem 1.8rem;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      border: 1px solid #e6e8ed;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      color: #141b29;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #53647a;
+      background: #f0f2f6;
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #dfe2ea;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #2d3b4e;
+      font-size: 1.05rem;
+    }
+
+    /* 卡片布局 */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      border: 1px solid #e2e5ec;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02), 0 6px 18px rgba(0,0,0,0.01);
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 570;
+      color: #1b2536;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #8997b0;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .card p, .card li {
+      color: #31415a;
+      font-size: 1rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1.4rem;
+      font-size: 0.98rem;
+    }
+
+    .feature-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0.2rem;
+      font-weight: 600;
+      color: #7687a3;
+    }
+
+    .inline-link {
+      color: #1a4f7a;
+      text-decoration: none;
+      border-bottom: 1px solid #bcc9db;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .inline-link:hover {
+      border-bottom-color: #1a4f7a;
+      color: #0a3d5c;
+    }
+
+    /* 场景 / 提示双列 */
+    .pair-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .pair-cards {
+        grid-template-columns: 1fr;
+      }
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .card {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eef1f6;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.8rem;
+      color: #475c78;
+      font-weight: 470;
+      margin-right: 0.4rem;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+
+    .faq-question {
+      font-weight: 560;
+      color: #1d2b40;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-answer {
+      color: #40536e;
+      font-size: 0.95rem;
+      padding-left: 0.6rem;
+      border-left: 2px solid #d9dfe9;
+      margin-top: 0.15rem;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #dde0e8;
+      text-align: center;
+      color: #65768e;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: transparent;
+      border: 1px solid #b6c2d6;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #30445e;
+      transition: background 0.15s, border-color 0.15s;
+      text-decoration: none;
+      margin-top: 0.2rem;
+    }
+
+    .btn-outline:hover {
+      background: #edf1f8;
+      border-color: #8b9ebc;
+    }
+
+    .dim-summary {
+      background: #f8f9fc;
+      border-radius: 20px;
+      padding: 1.1rem 1.5rem;
+      border: 1px solid #dde2ea;
+      margin: 1.2rem 0 0.2rem;
+    }
+
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <!-- hero -->
+  <div class="hero">
+    <h1>威廉希尔 · 站点简述</h1>
+    <div class="sub">面向使用者的产品说明与提示</div>
+    <p>这是一个关于 <a href="https://demo-williamhill.com" class="inline-link">威廉希尔</a> 的介绍页，帮助你了解其服务特点、常见场景与合理使用方式。信息组织客观克制，无夸大或诱导。</p>
+  </div>
+
+  <!-- 卡片：站点摘要 + 亮点 -->
+  <div class="cards-grid">
+    <!-- 摘要卡片 -->
+    <div class="card">
+      <h2>站点摘要</h2>
+      <p>该平台提供体育赛事数据、实时动态以及相关资讯整合服务。界面清晰，信息分类明了，适合对赛事信息有常态化了解需求的用户。整体体验偏向简洁高效，无冗余干扰。</p>
+      <div class="dim-summary">
+        <span class="tag">数据覆盖</span> 主流联赛与多种项目
+        <span style="margin:0 0.6rem">·</span>
+        <span class="tag">更新节奏</span> 接近实时
+        <span style="margin:0 0.6rem">·</span>
+        <span class="tag">访问方式</span> 网页端
+      </div>
+    </div>
+
+    <!-- 亮点卡片 -->
+    <div class="card">
+      <h2>亮点与特点</h2>
+      <ul class="feature-list">
+        <li>赛事信息聚合，结构规整</li>
+        <li>页面响应迅速，轻量化设计</li>
+        <li>多项目分类索引，查找方便</li>
+        <li>无弹窗干扰，浏览体验流畅</li>
+        <li>基础功能直观，无需过多学习</li>
+        <li>保持稳定的内容呈现</li>
+      </ul>
+      <p style="margin-top: 0.6rem;">若你希望快速了解一个赛事或队伍的动态，<a href="https://demo-williamhill.com" class="inline-link">威廉希尔</a> 可以成为信息获取的渠道之一。</p>
+    </div>
+  </div>
+
+  <!-- 双列：使用建议 + 场景 -->
+  <div class="pair-cards" style="margin-top: 1.5rem;">
+    <!-- 使用建议 -->
+    <div class="card">
+      <h2>使用建议</h2>
+      <p>在浏览时，可根据左侧导航或分类标签筛选你关心的项目。建议先花几分钟熟悉页面布局，尤其是筛选与排序功能，能提升查找效率。</p>
+      <p style="margin-top: 0.6rem;">另外，保持浏览器版本更新有助于获得更好的排版与交互体验。移动端下页面同样做了适配，横竖屏均可正常阅读。</p>
+      <p style="margin-top: 0.6rem;">对于数据时效性要求较高的场景，可适当结合其他来源交叉确认。</p>
+    </div>
+    <!-- 场景 -->
+    <div class="card">
+      <h2>常见场景</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="margin-bottom: 0.6rem;">→ 赛前浏览近期对阵与历史数据</li>
+        <li style="margin-bottom: 0.6rem;">→ 赛中快速查看实时动态与统计</li>
+        <li style="margin-bottom: 0.6rem;">→ 赛后回顾比分、重要事件汇总</li>
+        <li style="margin-bottom: 0.6rem;">→ 横向比较不同联赛或队伍表现</li>
+      </ul>
+      <p style="margin-top: 0.2rem;">这些场景都建立在信息获取的基础上，不涉及任何决策建议。</p>
+    </div>
+  </div>
+
+  <!-- FAQ摘要卡片 -->
+  <div class="card" style="margin-top: 1.5rem;">
+    <h2>FAQ 摘要</h2>
+    <div class="faq-item">
+      <div class="faq-question">是否需要注册才能浏览？</div>
+      <div class="faq-answer">大部分内容可直接浏览，无需注册或登录。部分个性化功能可能需要账户，具体以页面提示为准。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">移动端体验如何？</div>
+      <div class="faq-answer">页面经过响应式适配，手机与平板均可获得清晰、可操作的阅读体验，无需额外缩放。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">信息更新频率大概怎样？</div>
+      <div class="faq-answer">重要赛事、实时数据更新较为及时；非高峰时段数据刷新同样保持稳定，具体视数据源而定。</div>
+    </div>
+    <div style="text-align: right; margin-top: 0.4rem;">
+      <a href="https://demo-williamhill.com" class="btn-outline">威廉希尔</a>
+    </div>
+  </div>
+
+  <!-- 可信但克制的访问说明 -->
+  <div class="card" style="margin-top: 1.5rem; background: #fafbfd;">
+    <h2>访问说明 · 可信视角</h2>
+    <p><a href="https://demo-williamhill.com" class="inline-link">威廉希尔</a> 作为信息展示站点，其内容呈现公开、结构透明。页面未包含强制下载或非必要的跳转，整体访问路径直观。</p>
+    <p style="margin-top: 0.5rem;">在可读性方面，文字与背景对比度良好，链接有明确标识。不存储用户隐私信息，也无隐蔽追踪行为（以页面实际表现为准）。</p>
+    <p style="margin-top: 0.5rem;">需要留意的是，任何信息平台都无法保证百分之百的实时性或绝对准确，建议根据自身判断力合理使用，保持适度怀疑和交叉验证的习惯。</p>
+    <p style="margin-top: 0.8rem; color: #586e88; font-size: 0.95rem;">—— 本页仅作产品说明，不构成任何形式的引导或担保。</p>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer-note">
+    基于常规使用体验整理 · 信息仅供参考 · 实际功能以站点为准
+  </div>
+</div>
+</body>
+</html>
